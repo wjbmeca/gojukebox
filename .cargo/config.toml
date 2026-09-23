@@ -1,0 +1,5 @@
+[unstable]
+build-std = ["core", "alloc", "panic_abort", "std"]
+
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "target-feature=+simd128"]

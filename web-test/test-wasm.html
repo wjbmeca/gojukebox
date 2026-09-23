@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<body>
+  <h1>Teste Rust WASM</h1>
+  <pre id="out">carregando...</pre>
+  <script type="module">
+    import init, { FftHandle, EqHandle, log_info } from './rust_core/pkg/rust_core.js';
+    const out = document.getElementById('out');
+    const lines = [];
+    try {
+      await init();
+      lines.push('✅ WASM carregado');
+
+      // --- FFT ---
+      const fft = new FftHandle(1024);
+      const sr = 44100;
+      const samples = new Float32Array(1024);
+      for (let i = 0; i < 1024; i++) samples[i] = Math.sin(2 * Math.PI * 440 * i / sr);
+      const mags = fft.compute_magnitudes(samples, 100);
+      let maxBin = 0, maxVal = 0;
+      for (let i = 0; i < mags.length; i++) if (mags[i] > maxVal) { maxVal = mags[i]; maxBin = i; }
+      lines.push(`✅ FFT: bin do pico = ${maxBin} (esperado ~10)`);
+
+      // --- EQ ---
+      const eq = new EqHandle(sr);
+      const gains = new Float32Array(30);
+      gains[15] = 12; // +12 dB em 630 Hz
+      eq.update_gains(gains);
+
+      const audio = new Float32Array(1024);
+      for (let i = 0; i < 1024; i++) audio[i] = Math.sin(2 * Math.PI * 630 * i / sr);
+
+      const processed = eq.process(audio);
+      const rmsIn = Math.sqrt(audio.reduce((a, x) => a + x * x, 0) / audio.length);
+      const rmsOut = Math.sqrt(processed.reduce((a, x) => a + x * x, 0) / processed.length);
+      lines.push(`✅ EQ: RMS in=${rmsIn.toFixed(4)}, out=${rmsOut.toFixed(4)} (esperado out > in)`);
+
+      if (rmsOut > rmsIn * 1.2) {
+        lines.push('🎉 EQ ganho confirmado (+12dB ≈ 4x amplitude)');
+      } else {
+        lines.push('⚠️ EQ não amplificou como esperado');
+      }
+
+      out.textContent = lines.join('\n');
+    } catch (e) {
+      out.textContent = 'ERRO: ' + e + '\n' + e.stack;
+    }
+  </script>
+</body>
+</html>

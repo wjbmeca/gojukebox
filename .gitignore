@@ -1,0 +1,45 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Expo
+.expo/
+web-build/
+dist/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# Rust
+target/
+**/target/
+Cargo.lock.bak
+
+# IDE / SO
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Logs
+*.log
+
+# Ambientes
+.env
+.env.local
+.env.*.local
+
+# MAS: NÃO ignorar os WASMs pré-compilados (Vercel precisa deles)
+!public/
+!public/**
+!public/rust_core/
+!public/rust_core/**
+!public/*.wasm
