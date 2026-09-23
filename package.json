@@ -9,7 +9,7 @@
     "build_wasm_core": "cargo build -p rust_core --release --target wasm32-unknown-unknown && wasm-bindgen target/wasm32-unknown-unknown/release/rust_core.wasm --out-dir rust-core/pkg --target web && wasm-opt -Oz --all-features --strip-debug --strip-producers -o rust-core/pkg/rust_core_bg.wasm rust-core/pkg/rust_core_bg.wasm",
     "build_wasm_dsp": "cargo build -p rust_dsp --release --target wasm32-unknown-unknown && cp target/wasm32-unknown-unknown/release/rust_dsp.wasm web/rust_dsp.wasm",
     "build_wasm": "npm run build_wasm_core && npm run build_wasm_dsp",
-    "build_pwa": "npm run build_wasm && npx expo export --platform web",
+    "build_pwa": "npx expo export --platform web",
     "full_production_build": "npm run build_pwa"
   },
   "dependencies": {
