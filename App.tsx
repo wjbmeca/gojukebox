@@ -5,6 +5,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { View, Text, StyleSheet } from 'react-native';
 import { colors } from './src/theme/colors';
+import { installPwaTags, registerServiceWorker } from './src/utils/pwa';
 
 import PlayerScreen from './src/screens/PlayerScreen';
 import EqualizerScreen from './src/screens/EqualizerScreen';
@@ -116,6 +117,10 @@ function MoreStack() {
 }
 
 export default function App() {
+  React.useEffect(() => {
+    installPwaTags();
+    registerServiceWorker();
+  }, []);
   return (
     <NavigationContainer theme={navTheme}>
       <StatusBar style="light" />
